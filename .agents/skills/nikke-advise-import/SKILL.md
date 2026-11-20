@@ -70,8 +70,9 @@ python scripts\import_advise.py zh_CN "https://v3.gamekee.com/nikke/codex/j03jn3
 The `--at` anchor is optional; characters default to the end. New characters usually have no
 旧版 page — use the v3 short id from the page address.
 
-If gamekee's CDN blocks the script (HTTP 567), fetch the content JSON with `curl.exe`
-(sends different TLS fingerprint than Python's urllib) and import it offline:
+If gamekee's CDN blocks Python's urllib (旧版 CDN 会返回 HTTP 567), the importer automatically
+retries with the system `curl.exe` (TLS fingerprint differs) — 无需手工。只有 curl 也失败时才走
+离线通道，把 JSON 保存到 `cache/` 后 `--file` 导入：
 
 ```powershell
 # 旧版：detail API 给出 content_cdn（api-cdn.gamekee.com/wiki2.0/pro/1253/content/<id>.json）

@@ -48,8 +48,8 @@ i18n 的条目索引由 zh_CN 决定，五个语言共享同一组条目，故 e
 python $IMP zh_CN 719742             # 旧版数字内容 id，默认追加到末尾
 python $IMP zh_CN j03jn3             # v3 codex 短 id（也可直接粘贴页面 URL）
 python $IMP zh_CN 719742 --at 麦斯威尔：平凡技师  # 插到该角色后
-#   gamekee 的 CDN 拦截脚本请求（HTTP 567）时，--file 从浏览器保存的内容 JSON 离线导入
-#   （--file 同样接受 v3 接口返回的 JSON）
+#   gamekee 的 CDN 对 urllib 返回 567 时脚本会自动改用系统 curl.exe 重试；
+#   仍失败才需要离线：--file 接受旧版内容 JSON 或 v3 接口 JSON
 python $IMP zh_CN 719742 --file saved.json
 
 # 英文：nkas 全量源（按英文名；--all 批量刷新全部已有角色）
@@ -74,6 +74,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.error
@@ -99,6 +101,28 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 _RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 
+def _get_via_curl(url, headers):
+    """gamekee CDN 对 urllib 的 TLS 指纹返回 567；退回系统 curl.exe（Windows 自带）。
+
+    CDN 只认 User-Agent + 站点根 Referer；带上 wiki 接口的 game-alias、Origin 或 /nikke/ 路径
+    反而会被风控，因此这里固定用根 Referer。
+    """
+    exe = shutil.which("curl.exe") or shutil.which("curl")
+    if not exe:
+        return None
+    h = {k.lower(): v for k, v in (headers or UA).items()}
+    cmd = [exe, "-sS", "--max-time", "120", url,
+           "-H", "User-Agent: " + h.get("user-agent", UA["User-Agent"]),
+           "-H", "Referer: https://www.gamekee.com/"]
+    try:
+        proc = subprocess.run(cmd, capture_output=True)
+    except OSError:
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.decode("utf-8", "ignore")
+
+
 def _get(url, headers=None, attempts=4):
     """下载文本。v3 对突发请求会用 404 ROUTE_NOT_FOUND 伪装限流，这里统一退避重试。"""
     for i in range(attempts):
@@ -107,12 +131,16 @@ def _get(url, headers=None, attempts=4):
                                           timeout=120).read().decode("utf-8", "ignore")
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "ignore")[:400]
+            if e.code == 567:  # CDN 风控：换 curl 的 TLS 指纹重试一次。
+                text = _get_via_curl(url, headers)
+                if text is not None:
+                    return text
             retryable = e.code in _RETRY_STATUS or (e.code == 404 and "ROUTE_NOT_FOUND" in body)
             if retryable and i + 1 < attempts:
                 time.sleep(3 * (i + 1))
                 continue
             raise SystemExit("请求失败 %s（HTTP %s）。"
-                             "gamekee 的 CDN 会对脚本请求返回 567，v3 接口限流时会短暂返回 "
+                             "gamekee 的 CDN 会对脚本请求返回 567（已尝试 curl 兜底），v3 接口限流时会短暂返回 "
                              "ROUTE_NOT_FOUND，可稍后重试，或从浏览器保存 JSON 后用 --file 离线导入。"
                              % (url, e.code))
 
