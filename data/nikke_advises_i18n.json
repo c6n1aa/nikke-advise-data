@@ -79127,7 +79127,478 @@
           }
         }
       ]
+    },
+    {
+      "name": {
+        "zh_CN": "思凯",
+        "zh_TW": "",
+        "en": "Sky",
+        "ja": "スカイ",
+        "ko": ""
+      },
+      "advises": [
+        {
+          "prompt": {
+            "zh_CN": "队长，如果飞行时只能听一种音乐，您会选哪一种？",
+            "zh_TW": "",
+            "ja": "キャプテン。飛行中に1曲だけ聴けるとしたら、どんな曲を選びますか？",
+            "ko": "",
+            "en": "I already know what I'd choose."
+          },
+          "good": {
+            "zh_CN": "当然是ROCK啊。",
+            "zh_TW": "",
+            "ja": "もちろんロックだ",
+            "ko": "",
+            "en": "Rock, obviously."
+          },
+          "bad": {
+            "zh_CN": "飞行时听点轻柔的音乐，比较能专心。",
+            "zh_TW": "",
+            "ja": "操縦に集中するなら、静かな音楽がいい",
+            "ko": "",
+            "en": "Something quiet, so I can focus while flying."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "……嗯，叫什么好呢？",
+            "zh_TW": "",
+            "ja": "最近、ブンブン号のもっとカッコいい呼び名がないか考えているんです。",
+            "ko": "",
+            "en": "You know, something exciting. What would be good...?"
+          },
+          "good": {
+            "zh_CN": "嗡嗡机不是最帅气吗？",
+            "zh_TW": "",
+            "ja": "ブンブン号が一番カッコいいと思う",
+            "ko": "",
+            "en": "Zoomie's already the coolest name there is."
+          },
+          "bad": {
+            "zh_CN": "噗噗机？",
+            "zh_TW": "",
+            "ja": "プンプン号は？",
+            "ko": "",
+            "en": "Kaboomie?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "不过，为了确认没有遗漏，还是从头到尾检查了一遍，花了不少时间。",
+            "zh_TW": "",
+            "ja": "記入漏れがないか一通り確認していると、時間がかかってしまうんですよね。",
+            "ko": "",
+            "en": "Still, it takes a while because I check everything from top to bottom to make sure nothing's missing."
+          },
+          "good": {
+            "zh_CN": "仔细检查本来就很重要。",
+            "zh_TW": "",
+            "ja": "丁寧な確認は、いつだって大切だからな",
+            "ko": "",
+            "en": "It's always important to double-check."
+          },
+          "bad": {
+            "zh_CN": "熟悉的项目，稍微跳过一些也没关系吧？",
+            "zh_TW": "",
+            "ja": "慣れているところは、簡単でもいいんじゃないか？",
+            "ko": "",
+            "en": "Couldn't you skip checking the parts you're used to doing?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "队长，要是突然遇到乱流，您觉得自己会怎么做？",
+            "zh_TW": "",
+            "ja": "キャプテンは、乱気流に遭遇したら、どうされますか？",
+            "ko": "",
+            "en": "On an aircraft I'm flying, I mean."
+          },
+          "good": {
+            "zh_CN": "相信思凯，保持冷静。",
+            "zh_TW": "",
+            "ja": "スカイを信じて、落ち着いて待つ",
+            "ko": "",
+            "en": "I'd trust you and stay calm."
+          },
+          "bad": {
+            "zh_CN": "找个安全的地方避难。",
+            "zh_TW": "",
+            "ja": "安全な場所を探して避難する",
+            "ko": "",
+            "en": "I'd find somewhere safe to take cover."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "以后有机会跟我一起飞行的话，您想飞哪条路线？",
+            "zh_TW": "",
+            "ja": "今度、私と一緒に空を飛ぶ機会があったら、どんなコースを飛びたいですか？",
+            "ko": "",
+            "en": "Next time we get the chance to fly together, what kind of route do you want to take?"
+          },
+          "good": {
+            "zh_CN": "我想飞思凯最喜欢的路线。",
+            "zh_TW": "",
+            "ja": "スカイが一番好きなコースがいい",
+            "ko": "",
+            "en": "Your favorite route."
+          },
+          "bad": {
+            "zh_CN": "能轻松欣赏风景的路线就好。",
+            "zh_TW": "",
+            "ja": "のんびり景色をながめられるコースがいい",
+            "ko": "",
+            "en": "Something relaxing, where I can enjoy the view."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "队长，您这次放假打算做什么？",
+            "zh_TW": "",
+            "ja": "キャプテン、今度のお休みは何をされる予定ですか？",
+            "ko": "",
+            "en": "N-not that I'm asking for any particular reason...! I'm just... curious."
+          },
+          "good": {
+            "zh_CN": "我在想，要不要跟思凯一起出去玩。",
+            "zh_TW": "",
+            "ja": "スカイと一緒に遊びに行こうかと思っていた",
+            "ko": "",
+            "en": "I was thinking of going somewhere with you."
+          },
+          "bad": {
+            "zh_CN": "想处理一下积下来的工作。",
+            "zh_TW": "",
+            "ja": "溜まった仕事を片付けるつもりだ",
+            "ko": "",
+            "en": "I'm going to catch up on some work."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "您觉得最重要的是什么？",
+            "zh_TW": "",
+            "ja": "キャプテンはチームとして動く時、何が一番大切だと思いますか？",
+            "ko": "",
+            "en": "what do you think matters most?"
+          },
+          "good": {
+            "zh_CN": "互相弥补不足。",
+            "zh_TW": "",
+            "ja": "互いに足りない部分を補い合うこと",
+            "ko": "",
+            "en": "Covering each other's weak spots."
+          },
+          "bad": {
+            "zh_CN": "专心做好各自的工作。",
+            "zh_TW": "",
+            "ja": "それぞれの役割に集中すること",
+            "ko": "",
+            "en": "Each person focusing on their job."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "……啊，早知道就拍张照，也让队长看看。",
+            "zh_TW": "",
+            "ja": "キャプテン、今日の飛行中にとてもきれいな雲を見たんです。",
+            "ko": "",
+            "en": "... Dang, I should've taken a picture so I could show you."
+          },
+          "good": {
+            "zh_CN": "下次再看到，拍给我看吧。",
+            "zh_TW": "",
+            "ja": "今度また見かけたら、写真を撮っておいてくれ",
+            "ko": "",
+            "en": "Next time you see another one like that, take a picture for me."
+          },
+          "bad": {
+            "zh_CN": "云不都长得差不多吗？",
+            "zh_TW": "",
+            "ja": "雲はどれも似たような形じゃないか？",
+            "ko": "",
+            "en": "Clouds kinda all look the same anyway, don't they?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "队长，您觉得飞机在什么时候最帅气？",
+            "zh_TW": "",
+            "ja": "キャプテン、飛行機が一番カッコよく見えるのはいつだと思いますか？",
+            "ko": "",
+            "en": "There's one moment that I especially love."
+          },
+          "good": {
+            "zh_CN": "冲上天空的那一刻。",
+            "zh_TW": "",
+            "ja": "力強く飛び立つ瞬間",
+            "ko": "",
+            "en": "When it lifts off and soars into the sky."
+          },
+          "bad": {
+            "zh_CN": "平安回到地面的那一刻。",
+            "zh_TW": "",
+            "ja": "無事に着陸する瞬間",
+            "ko": "",
+            "en": "When it lands safely."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "您最先注意到的是哪里？",
+            "zh_TW": "",
+            "ja": "キャプテンは高いところから景色をながめる時、まずどこに目が行きますか？",
+            "ko": "",
+            "en": "what do you usually notice first?"
+          },
+          "good": {
+            "zh_CN": "远处延伸的地平线。",
+            "zh_TW": "",
+            "ja": "遠くに広がる地平線",
+            "ko": "",
+            "en": "The distant horizon."
+          },
+          "bad": {
+            "zh_CN": "脚下那片小小的风景。",
+            "zh_TW": "",
+            "ja": "足元に小さく広がる景色",
+            "ko": "",
+            "en": "The small-looking scenery down below."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "队长，飞行途中天气突然变差，您会怎么做？",
+            "zh_TW": "",
+            "ja": "キャプテン、飛行中に突然、天候が悪くなったら、どうしますか？",
+            "ko": "",
+            "en": "You know, if you had to decide whether to stay on course or take a different route."
+          },
+          "good": {
+            "zh_CN": "就算多花点时间，也要找其他航线。",
+            "zh_TW": "",
+            "ja": "時間がかかっても、別の航路を探す",
+            "ko": "",
+            "en": "Find another route, even if it takes longer."
+          },
+          "bad": {
+            "zh_CN": "维持原定航线，等天气好转。",
+            "zh_TW": "",
+            "ja": "天候が回復するまで今の航路を進む",
+            "ko": "",
+            "en": "Stay on course until the weather clears."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "……有时候甚至觉得，她比我自己还了解我。",
+            "zh_TW": "",
+            "ja": "ソラは本当に察しがいいですね。",
+            "ko": "",
+            "en": "... Sometimes, it feels like she knows my heart better than I do."
+          },
+          "good": {
+            "zh_CN": "表示她很了解思凯吧。",
+            "zh_TW": "",
+            "ja": "それだけスカイのことをよく分かっているということだろう",
+            "ko": "",
+            "en": "It probably just means she knows you really well."
+          },
+          "bad": {
+            "zh_CN": "其实是你都写在脸上了吧？",
+            "zh_TW": "",
+            "ja": "全部顔に出ているんじゃないか？",
+            "ko": "",
+            "en": "It's probably just written all over your face."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "我还蛮喜欢的，但身边的人都叫我试试别的风格。",
+            "zh_TW": "",
+            "ja": "好きなロックバンドの衣装を真似して着てみたんですが、周りから「違うスタイルも試してみたら？」と言われました。",
+            "ko": "",
+            "en": "I really liked it, but people around me told me I should try a different style."
+          },
+          "good": {
+            "zh_CN": "思凯自己喜欢就好了。",
+            "zh_TW": "",
+            "ja": "スカイが気に入っているなら、それでいいと思う",
+            "ko": "",
+            "en": "All that matters is you like it."
+          },
+          "bad": {
+            "zh_CN": "可爱的风格应该比较适合你吧。",
+            "zh_TW": "",
+            "ja": "かわいいスタイルのほうが似合いそうだ",
+            "ko": "",
+            "en": "I think something cutesy would suit you better."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "要我那么直接地表达，我会有点不好意思。",
+            "zh_TW": "",
+            "ja": "私はシエロのように素直に気持ちを表現するのは、少し照れくさくて。",
+            "ko": "",
+            "en": "For me, it's a little embarrassing to show my feelings that openly."
+          },
+          "good": {
+            "zh_CN": "我觉得思凯现在这样就很好。",
+            "zh_TW": "",
+            "ja": "スカイは今のままでもいい",
+            "ko": "",
+            "en": "You're fine just the way you are."
+          },
+          "bad": {
+            "zh_CN": "思凯也试着坦率一点，表达自己的感受吧。",
+            "zh_TW": "",
+            "ja": "スカイも自分の気持ちをもっと素直に表現してみればいい",
+            "ko": "",
+            "en": "You should try expressing how you feel a bit more."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "……那个行李箱，我用了好久了。",
+            "zh_TW": "",
+            "ja": "いつも持ち歩いていたスーツケースが壊れてしまいました。",
+            "ko": "",
+            "en": "I've had it for so long..."
+          },
+          "good": {
+            "zh_CN": "我帮你修。",
+            "zh_TW": "",
+            "ja": "私が直そう",
+            "ko": "",
+            "en": "I'll fix it for you."
+          },
+          "bad": {
+            "zh_CN": "我买个新的给你。",
+            "zh_TW": "",
+            "ja": "新しいのを買ってあげよう",
+            "ko": "",
+            "en": "I'll buy you a new one."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "……不过有时到得太早，反而不知道该怎么打发时间。",
+            "zh_TW": "",
+            "ja": "待ち合わせに早く着きすぎてしまって、余った時間をどう過ごせばいいか分からなくなるんですよね。",
+            "ko": "",
+            "en": "... But sometimes I arrive so early, I don't know what to do with myself."
+          },
+          "good": {
+            "zh_CN": "那就打电话给我啊。",
+            "zh_TW": "",
+            "ja": "そういう時は、私に電話してくれ",
+            "ko": "",
+            "en": "You can call me."
+          },
+          "bad": {
+            "zh_CN": "等人的时候，试着跟树聊天吧。",
+            "zh_TW": "",
+            "ja": "待っている間は、木と話していればいい",
+            "ko": "",
+            "en": "Try talking to a tree while you wait."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "别人称赞我时，我都不知道该怎么回应。",
+            "zh_TW": "",
+            "ja": "誰かに褒められた時、どう反応したらいいか分からないんです。",
+            "ko": "",
+            "en": "When someone compliments me, I don't know how to react."
+          },
+          "good": {
+            "zh_CN": "说声谢谢就好啦。",
+            "zh_TW": "",
+            "ja": "「ありがとう」と言えばいい",
+            "ko": "",
+            "en": "All you have to do is say thank you."
+          },
+          "bad": {
+            "zh_CN": "直接逃走。",
+            "zh_TW": "",
+            "ja": "逃げてしまえ",
+            "ko": "",
+            "en": "Run away."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "总有一天，大家都能自由地在天空飞翔吧？",
+            "zh_TW": "",
+            "ja": "地上を完全に奪還できたら、誰もが自由に空を飛べる日も、来ますよね？",
+            "ko": "",
+            "en": "... then someday anyone will be able to fly freely through the sky, right?"
+          },
+          "good": {
+            "zh_CN": "我觉得那一天会比想象中更快到来。",
+            "zh_TW": "",
+            "ja": "その日は、案外すぐに来るんじゃないか？",
+            "ko": "",
+            "en": "That day might come sooner than you think."
+          },
+          "bad": {
+            "zh_CN": "离那一天应该还早吧。",
+            "zh_TW": "",
+            "ja": "まだしばらく先の話になりそうだな",
+            "ko": "",
+            "en": "That's still a long way off."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "……但我还是有点过意不去。",
+            "zh_TW": "",
+            "ja": "約束の時間に遅れたのに、シエロは「気にしないで」と逆に私を慰めてくれたんです。それでもまだ少し心に引っかかります",
+            "ko": "",
+            "en": "... It's still weighing on my mind, though."
+          },
+          "good": {
+            "zh_CN": "以后别再让同样的事发生就好。",
+            "zh_TW": "",
+            "ja": "同じことを繰り返さなければいい",
+            "ko": "",
+            "en": "Just don't let it happen again and you're good."
+          },
+          "bad": {
+            "zh_CN": "西埃洛都说没关系了，你就别在意了。",
+            "zh_TW": "",
+            "ja": "シエロが気にするなと言ったんだから、もう気にするな",
+            "ko": "",
+            "en": "Cielo said it's fine, so stop worrying."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "昨天有很多事要做，比平常晚睡了一点。",
+            "zh_TW": "",
+            "ja": "昨日、やるべきことが多く、いつもより少し寝るのが遅くなってしまって⋯",
+            "ko": "",
+            "en": "I had a lot to do yesterday, so I went to bed a little later than usual."
+          },
+          "good": {
+            "zh_CN": "今天的咨询就先到这里吧？",
+            "zh_TW": "",
+            "ja": "今日の面談はここまでにしようか？",
+            "ko": "",
+            "en": "Should we end today's session here?"
+          },
+          "bad": {
+            "zh_CN": "去我的床上睡一下吧。",
+            "zh_TW": "",
+            "ja": "私のベッドで少し休め",
+            "ko": "",
+            "en": "Take a nap in my bed."
+          }
+        }
+      ]
     }
   ],
-  "last_update": "2026-11-06"
+  "last_update": "2026-11-20"
 }
