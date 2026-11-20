@@ -5,9 +5,15 @@
 ────────────────────────────────────────────────────────────────────────
 三个数据源的形态差异（决定了本脚本的用法）
 ────────────────────────────────────────────────────────────────────────
-zh_CN  gamekee 单角色条目    https://www.gamekee.com/nikke/<内容id>
-       按页抓取：/v1/content/detail/<id>（需 game-alias: nikke 头）-> content_cdn
-       baseData 表格「好感度对话」段：问题N -> prompt，120好感度 -> good，100好感度 -> bad
+zh_CN  gamekee 单角色条目    两代页面并存，按定位串自动识别
+       a) 旧版 https://www.gamekee.com/nikke/<数字内容id>
+          按页抓取：/v1/content/detail/<id>（需 game-alias: nikke 头）-> content_cdn
+          baseData 表格「好感度对话」段：问题N -> prompt，120好感度 -> good，100好感度 -> bad
+       b) v3   https://v3.gamekee.com/nikke/codex/<6位短id，如 j03jn3>
+          接口：/api/games/nikke/catalog-entries/<短id>?view=detail
+          数据：entry.detail.profile.counseling[]，每期一条咨询
+                points=120 的选项 -> good，points=100 -> bad
+          无独立「问题」字段：取选项前角色连续台词中第一句问号句，否则最后一句
        条目顺序 = i18n 的基准顺序（其它语言都要对齐到它）
 
 en     nkas 全量 JSON         https://nkas.pages.dev/nk_data/advise-answers.json
@@ -39,9 +45,11 @@ i18n 的条目索引由 zh_CN 决定，五个语言共享同一组条目，故 e
     $IMP = "scripts/import_advise.py"
 
 # 简中：从 gamekee 建新角色（其条目顺序即基准顺序）
-python $IMP zh_CN 719742             # 默认追加到末尾
+python $IMP zh_CN 719742             # 旧版数字内容 id，默认追加到末尾
+python $IMP zh_CN j03jn3             # v3 codex 短 id（也可直接粘贴页面 URL）
 python $IMP zh_CN 719742 --at 麦斯威尔：平凡技师  # 插到该角色后
 #   gamekee 的 CDN 拦截脚本请求（HTTP 567）时，--file 从浏览器保存的内容 JSON 离线导入
+#   （--file 同样接受 v3 接口返回的 JSON）
 python $IMP zh_CN 719742 --file saved.json
 
 # 英文：nkas 全量源（按英文名；--all 批量刷新全部已有角色）
@@ -67,6 +75,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import date
@@ -82,17 +92,29 @@ BASE_COUNT = 20
 NKAS_URL = "https://nkas.pages.dev/nk_data/advise-answers.json"
 GW_LIST_URL = "https://gamewith.jp/nikke/article/show/411638"
 GK_DETAIL = "https://www.gamekee.com/v1/content/detail/"
+GK_V3_ENTRY = "https://v3.gamekee.com/api/games/nikke/catalog-entries/%s?view=detail"
+GK_V3_PAGE = "https://v3.gamekee.com/nikke/codex/%s"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 
+_RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
-def _get(url, headers=None):
-    try:
-        return urllib.request.urlopen(urllib.request.Request(url, headers=headers or UA),
-                                      timeout=120).read().decode("utf-8", "ignore")
-    except urllib.error.HTTPError as e:
-        raise SystemExit("请求失败 %s（HTTP %s）。"
-                         "gamekee 的 CDN 会对脚本请求返回 567，此时可稍后重试，"
-                         "或从浏览器保存内容 JSON 后用 --file 离线导入。" % (url, e.code))
+
+def _get(url, headers=None, attempts=4):
+    """下载文本。v3 对突发请求会用 404 ROUTE_NOT_FOUND 伪装限流，这里统一退避重试。"""
+    for i in range(attempts):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=headers or UA),
+                                          timeout=120).read().decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")[:400]
+            retryable = e.code in _RETRY_STATUS or (e.code == 404 and "ROUTE_NOT_FOUND" in body)
+            if retryable and i + 1 < attempts:
+                time.sleep(3 * (i + 1))
+                continue
+            raise SystemExit("请求失败 %s（HTTP %s）。"
+                             "gamekee 的 CDN 会对脚本请求返回 567，v3 接口限流时会短暂返回 "
+                             "ROUTE_NOT_FOUND，可稍后重试，或从浏览器保存 JSON 后用 --file 离线导入。"
+                             % (url, e.code))
 
 
 def _cached(name, url, refresh, parse, headers=None):
@@ -128,19 +150,28 @@ def _rows_from_file(path):
     return raw["baseData"] if "baseData" in raw else json.loads(raw["content"])["baseData"]
 
 
-def fetch_zh(content_id, refresh=False, path=None):
-    """gamekee 单角色条目 -> (zh_CN 角色名, [{q, good, bad}])"""
-    if path:
-        rows = _rows_from_file(path)
-    else:
-        H = dict(UA, Referer="https://www.gamekee.com/nikke/", Origin="https://www.gamekee.com",
-                 **{"game-alias": "nikke"})
-        detail = json.loads(_get(GK_DETAIL + content_id, H))["data"]
-        # content_cdn 指向的 JSON 里 content 又是一层 JSON 字符串。
-        body = json.loads(_get("https:" + detail["content_cdn"], H))["content"]
-        rows = json.loads(body)["baseData"]
+_V3_SLUG = re.compile(r"^[a-z][a-z0-9]{5}$")
 
-    # 角色名取表格里的「角色名称」，离线与在线路径统一。
+
+def _gk_locator(spec):
+    """归一 gamekee 定位串 -> ("legacy", 数字id) / ("v3", 短id)；支持整条页面 URL。"""
+    s = (spec or "").strip()
+    m = re.search(r"/codex/([A-Za-z][A-Za-z0-9]{5})(?:[/?#]|$)", s)
+    if m:
+        return "v3", m.group(1).lower()
+    m = re.search(r"/nikke/(\d+)(?:\.html)?(?:[/?#]|$)", s)
+    if m:
+        return "legacy", m.group(1)
+    if re.fullmatch(r"\d+", s):
+        return "legacy", s
+    if _V3_SLUG.match(s):
+        return "v3", s
+    raise SystemExit("无法识别 gamekee 定位 %r：应为旧数字内容 id、v3 codex 短 id（如 j03jn3）或页面 URL"
+                     % spec)
+
+
+def _parse_zh_rows(rows):
+    """旧版 baseData 表格 -> (角色名, [{q, good, bad}])。"""
     name = ""
     for r in rows:
         if r and r[0].get("value") == "角色名称":
@@ -149,7 +180,9 @@ def fetch_zh(content_id, refresh=False, path=None):
     if not name:
         raise SystemExit("未从表格中取到「角色名称」，请检查内容来源")
 
-    start = next(i for i, r in enumerate(rows) if r and r[0].get("value") == "好感度对话")
+    start = next((i for i, r in enumerate(rows) if r and r[0].get("value") == "好感度对话"), None)
+    if start is None:
+        raise SystemExit("未从表格中找到「好感度对话」段，请检查内容来源")
     items, cur = [], None
     for r in rows[start + 1:]:
         label = (r[0].get("value") or "").strip()
@@ -162,6 +195,84 @@ def fetch_zh(content_id, refresh=False, path=None):
         elif label == "100好感度" and cur is not None:
             cur["bad"] = val
     return name, items
+
+
+def _v3_prompt(records, end):
+    """v3 没有独立「问题」字段：取选项前角色连续台词，优先第一句问号句，否则最后一句。
+
+    end 是第一个选项记录的下标；先跳过紧邻选项的旁白（空 speaker），再向前收集连续台词。
+    """
+    j = end - 1
+    while j >= 0 and not (records[j].get("speaker") or "").strip():
+        j -= 1
+    lines = []
+    while j >= 0 and (records[j].get("speaker") or "").strip():
+        text = ((records[j].get("text") or {}).get("zh-CN") or "").strip()
+        if text and re.sub(r"[…\.\s]", "", text):  # 纯省略号/标点的气泡不算台词
+            lines.append(text)
+        j -= 1
+    lines.reverse()
+    if not lines:
+        return ""
+    for text in lines:
+        if text.endswith(("？", "?")):
+            return text
+    return lines[-1]
+
+
+def _v3_from_json(raw):
+    """v3 catalog-entries 详情 -> (角色名, [{q, good, bad}])。"""
+    data = json.loads(raw)
+    entry = data.get("entry") or {}
+    profile = (entry.get("detail") or {}).get("profile") or {}
+    name = ((profile.get("name") or {}).get("zh-CN")
+            or (entry.get("summary") or {}).get("name") or "").strip()
+    episodes = profile.get("counseling") or []
+    items = []
+    for ep in episodes:
+        records = ep.get("records") or []
+        choice = next((i for i, r in enumerate(records) if r.get("points") in (120, 100)), None)
+        if choice is None:
+            continue
+        good = next((((r.get("text") or {}).get("zh-CN") or "") for r in records
+                     if r.get("points") == 120), "")
+        bad = next((((r.get("text") or {}).get("zh-CN") or "") for r in records
+                    if r.get("points") == 100), "")
+        items.append({"q": _v3_prompt(records, choice), "good": good, "bad": bad})
+    if not name or not items:
+        raise SystemExit("v3 条目缺少角色名或「好感咨询」数据，请确认短 id / 页面地址是否正确")
+    return name, items
+
+
+def _fetch_v3(slug, refresh=False):
+    headers = dict(UA, Referer=GK_V3_PAGE % slug, Origin="https://v3.gamekee.com",
+                   Accept="application/json")
+    raw = _cached("gk_v3_%s.json" % slug, GK_V3_ENTRY % slug, refresh, lambda text: text, headers)
+    return _v3_from_json(raw)
+
+
+def fetch_zh(locator, refresh=False, path=None):
+    """gamekee 角色条目 -> (zh_CN 角色名, [{q, good, bad}])。
+
+    locator 可以是旧版数字内容 id、v3 codex 短 id（如 j03jn3）或整条页面 URL；
+    --file 同时接受旧版 content JSON 与 v3 接口返回的 JSON。
+    """
+    if path:
+        raw = open(path, encoding="utf-8").read()
+        if '"counseling"' in raw:
+            return _v3_from_json(raw)
+        return _parse_zh_rows(_rows_from_file(path))
+
+    kind, key = _gk_locator(locator)
+    if kind == "v3":
+        return _fetch_v3(key, refresh)
+
+    headers = dict(UA, Referer="https://www.gamekee.com/nikke/", Origin="https://www.gamekee.com",
+                   **{"game-alias": "nikke"})
+    detail = json.loads(_get(GK_DETAIL + key, headers))["data"]
+    # content_cdn 指向的 JSON 里 content 又是一层 JSON 字符串。
+    body = json.loads(_get("https:" + detail["content_cdn"], headers))["content"]
+    return _parse_zh_rows(json.loads(body)["baseData"])
 
 
 def fetch_en_all(refresh=False):
@@ -455,10 +566,13 @@ def cmd_fill(args, lang):
             for f, v in (("prompt", it["q"]), ("good", good), ("bad", bad)):
                 if adv[f][lang] != v:
                     diffs.append((s, d, f, adv[f][lang], v, side))
-        if not diffs:
+        name_missing = not char["name"][lang]
+        if not diffs and not name_missing:
             continue
         changed += 1
         print("\n== %s（%s）%d 处更新 ==" % (char["name"]["zh_CN"], src_name, len(diffs)))
+        if name_missing:
+            print("  补写 %s 角色名: %s" % (lang, src_name))
         for s, d, f, old, new, side in diffs[:40]:
             tag = "" if lang == "en" else "  good=%s" % side
             print("  [源%02d -> 条目%02d]%s %s" % (s, d, tag, f))
@@ -469,6 +583,8 @@ def cmd_fill(args, lang):
         if args.apply:  # 直接应用已收集的差异（diffs 已含新值）。
             for s, d, f, old, new, side in diffs:
                 char["advises"][d - 1][f][lang] = new
+            if name_missing:  # 新角色的该语言名留空会挡住建库，按源名补上。
+                char["name"][lang] = src_name
 
     print("\n有更新的角色 %d，跳过 %d" % (changed, skipped))
     if not args.apply:
@@ -486,7 +602,8 @@ def main():
     p = argparse.ArgumentParser(description="好感度对话三语言导入 / 更新")
     p.add_argument("lang", choices=("zh_CN", "en", "ja"), help="目标语言（决定数据源）")
     p.add_argument("locator", nargs="?",
-                   help="zh_CN: gamekee 内容 id；en: 角色英文名；ja: 角色日文名")
+                   help="zh_CN: gamekee 旧数字内容 id 或 v3 codex 短 id / 页面 URL；"
+                        "en: 角色英文名；ja: 角色日文名")
     p.add_argument("--all", action="store_true", help="批量刷新该语言的全部角色")
     p.add_argument("--char", help="按 zh_CN 名 / 英文名 / 1 起序号定位角色（避免命令行传非 ASCII）")
     p.add_argument("--map", help="人工映射：en \"1:4,2:8\"；ja \"1:4A,2:8B\"")
