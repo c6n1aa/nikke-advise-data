@@ -76887,7 +76887,7 @@
             "zh_TW": "",
             "ja": "よく似合っている",
             "ko": "",
-            "en": "It look good on you."
+            "en": "It looks good on you."
           },
           "bad": {
             "zh_CN": "干脆换掉吧，吉尔提。",
@@ -76970,7 +76970,7 @@
           "prompt": {
             "zh_CN": "为什么人们不喜欢狗或猫……偏偏喜欢穿兔子服装的女孩子呢……？",
             "zh_TW": "",
-            "ja": "とことで⋯どうしてウサギなのかしら？",
+            "ja": "ところで⋯どうしてウサギなのかしら？",
             "ko": "",
             "en": "You'd think people would prefer dogs or cats... So why do they like girls in bunny outfits?"
           },
@@ -77023,14 +77023,14 @@
           "good": {
             "zh_CN": "在吉尔提身上某处签名。",
             "zh_TW": "",
-            "ja": "ギルティの体のどこかにサインする？",
+            "ja": "ギルティの体のどこかにサインする",
             "ko": "",
             "en": "Sign Guilty's body."
           },
           "bad": {
             "zh_CN": "在束缚器上签名。",
             "zh_TW": "",
-            "ja": "拘束具にサインする？",
+            "ja": "拘束具にサインする",
             "ko": "",
             "en": "Sign Guilty's restraints."
           }
@@ -77512,7 +77512,7 @@
             "zh_TW": "",
             "ja": "バニーガールと一緒にいることで不幸になるとしたら、教官はどうする？",
             "ko": "",
-            "en": "Well would you do if, every time you were around one, you had bad luck?"
+            "en": "Well, what would you do if, every time you were around one, you had bad luck?"
           },
           "good": {
             "zh_CN": "相信会有更大的幸运降临。",
@@ -78482,7 +78482,7 @@
           "good": {
             "zh_CN": "也安静地注视对方。",
             "zh_TW": "",
-            "ja": "こちらをじっと見つめ返す",
+            "ja": "こちらもじっと見つめ返す",
             "ko": "",
             "en": "Stare back at her."
           },
