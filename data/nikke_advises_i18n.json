@@ -79598,7 +79598,478 @@
           }
         }
       ]
+    },
+    {
+      "name": {
+        "zh_CN": "长发公主：圣域",
+        "zh_TW": "",
+        "en": "Rapunzel: Sanctuary",
+        "ja": "ラプンツェル：サンクチュアリ",
+        "ko": ""
+      },
+      "advises": [
+        {
+          "prompt": {
+            "zh_CN": "兄弟，请问能把今天的咨询推迟到明天吗？",
+            "zh_TW": "",
+            "ja": "延期することはできますか？",
+            "ko": "",
+            "en": "Believer, could we put today's session off until tomorrow?"
+          },
+          "good": {
+            "zh_CN": "为什么？有什么事吗？",
+            "zh_TW": "",
+            "ja": "どうした？何かあるのか？",
+            "ko": "",
+            "en": "Why? What's wrong?"
+          },
+          "bad": {
+            "zh_CN": "明天我也有行程，可能不太方便。",
+            "zh_TW": "",
+            "ja": "明日は私も予定があるから厳しいな",
+            "ko": "",
+            "en": "I've got something going on tomorrow, so that might be difficult."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟，每次战斗的时候，您最先想到的是什么呢？",
+            "zh_TW": "",
+            "ja": "ブラザーは戦闘の前に、いつもどのようなことを考えますか？",
+            "ko": "",
+            "en": "What's the first thing that goes through your mind whenever you go into battle, Believer?"
+          },
+          "good": {
+            "zh_CN": "希望大家不会受太重的伤。",
+            "zh_TW": "",
+            "ja": "みんなが無事であるよう願う",
+            "ko": "",
+            "en": "I just hope nobody gets hurt too badly."
+          },
+          "bad": {
+            "zh_CN": "下定决心一定要拿下胜利。",
+            "zh_TW": "",
+            "ja": "絶対に勝つと心に誓う",
+            "ko": "",
+            "en": "I just tell myself we have to win."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "以后就可以更快地帮助更多人了吧？",
+            "zh_TW": "",
+            "ja": "これからもより多くの人々を、迅速に助けられますよね？",
+            "ko": "",
+            "en": "I should be able to help more people more quickly, right?"
+          },
+          "good": {
+            "zh_CN": "嗯，一定可以帮到更多忙的。",
+            "zh_TW": "",
+            "ja": "あぁ、もっと大きな戦力になれるはずだ",
+            "ko": "",
+            "en": "Yeah, you'll be able to do even more."
+          },
+          "bad": {
+            "zh_CN": "不，你本来就做得很好了。",
+            "zh_TW": "",
+            "ja": "いや、今までも十分にやってくれていた",
+            "ko": "",
+            "en": "But you've always been doing a great job."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟，您在想什么呢？",
+            "zh_TW": "",
+            "ja": "ブラザー。何をお考えですか？",
+            "ko": "",
+            "en": "Believer, what's on your mind?"
+          },
+          "good": {
+            "zh_CN": "我在想该和长发公主做什么。",
+            "zh_TW": "",
+            "ja": "ラプンツェルに何をしようか考えていた",
+            "ko": "",
+            "en": "I was thinking about what we could do together."
+          },
+          "bad": {
+            "zh_CN": "我在想该和长发公主聊什么。",
+            "zh_TW": "",
+            "ja": "ラプンツェルと何の話をしようか考えていた",
+            "ko": "",
+            "en": "I was thinking about what we could talk about."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "偷偷地这样那样……甚至做那件事啊……？",
+            "zh_TW": "",
+            "ja": "人目を忍んで⋯あんなことやこんなことを⋯？",
+            "ko": "",
+            "en": "to secretly sneak off somewhere no one can see and get up to all sorts of things... even that...?"
+          },
+          "good": {
+            "zh_CN": "……要去看看吗？",
+            "zh_TW": "",
+            "ja": "⋯行ってみるか？",
+            "ko": "",
+            "en": "... Should we go check it out?"
+          },
+          "bad": {
+            "zh_CN": "难道不是有人在打架吗？",
+            "zh_TW": "",
+            "ja": "ケンカじゃないか？",
+            "ko": "",
+            "en": "Could a fight have broken out?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "侵蚀最终会进化到什么地步呢？会不会连现在也在某处不断进化着呢？",
+            "zh_TW": "",
+            "ja": "もしかしたら今もまたどこかで進化し続けているのでしょうか⋯？",
+            "ko": "",
+            "en": "Could it be spreading somewhere even now?"
+          },
+          "good": {
+            "zh_CN": "以后真的不会再有进化了。",
+            "zh_TW": "",
+            "ja": "これ以上のことはないはずだ",
+            "ko": "",
+            "en": "I don't think it'll spread any further."
+          },
+          "bad": {
+            "zh_CN": "恐怕是这样吧。",
+            "zh_TW": "",
+            "ja": "おそらくそうだろう",
+            "ko": "",
+            "en": "Probably."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "可能是因为外表稍微改变了，总觉得自己的样子有点新奇也有点陌生。焕然一新的红莲也是一样。",
+            "zh_TW": "",
+            "ja": "新しい姿になった紅蓮にも⋯",
+            "ko": "",
+            "en": "I feel the same about Scarlet's new look."
+          },
+          "good": {
+            "zh_CN": "很快就会习惯了。",
+            "zh_TW": "",
+            "ja": "すぐに慣れるはずだ",
+            "ko": "",
+            "en": "You'll get used to it soon enough."
+          },
+          "bad": {
+            "zh_CN": "偶尔觉得有点陌生又兴奋也不错。",
+            "zh_TW": "",
+            "ja": "たまに見慣れない姿になるのもドキドキしていいものだ",
+            "ko": "",
+            "en": "Sometimes, the unfamiliar can be exciting."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "所以我准备了热敷眼罩。戴着它睡的话，会比之前睡得更香。",
+            "zh_TW": "",
+            "ja": "これをつけてお休みになれば、よく眠れるはずですよ。",
+            "ko": "",
+            "en": "Wear this to bed, and I'm sure you'll sleep peacefully tonight."
+          },
+          "good": {
+            "zh_CN": "你怎么知道，我最近睡得不太好？",
+            "zh_TW": "",
+            "ja": "どうして最近眠れていないと分かったんだ？",
+            "ko": "",
+            "en": "How did you know I haven't been sleeping?"
+          },
+          "bad": {
+            "zh_CN": "啊，可是戴眼罩有点闷……",
+            "zh_TW": "",
+            "ja": "あ、アイマスクはちょっと苦手で⋯",
+            "ko": "",
+            "en": "Uh, eye masks feel a little uncomfortable to me..."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟有想过，如果成功收复地面的话，最想要先做些什么吗？",
+            "zh_TW": "",
+            "ja": "一緒に何をするか考えたことはありますか？",
+            "ko": "",
+            "en": "Believer, have you ever thought about what you'd do first if we reclaimed the surface?"
+          },
+          "good": {
+            "zh_CN": "应该会想抱住大家，和大家说谢谢。",
+            "zh_TW": "",
+            "ja": "みんなを抱きしめて、ありがとうと言う",
+            "ko": "",
+            "en": "I think I'd hug everyone and thank them."
+          },
+          "bad": {
+            "zh_CN": "没有特别想过。",
+            "zh_TW": "",
+            "ja": "特に考えたことはない",
+            "ko": "",
+            "en": "I haven't really thought about it."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟在脑子很乱的时候，都是怎么克服的呢？",
+            "zh_TW": "",
+            "ja": "頭の中で混乱している時、どのように乗り越えていますか？",
+            "ko": "",
+            "en": "When your thoughts get all tangled up, Believer, how do you deal with it?"
+          },
+          "good": {
+            "zh_CN": "放空脑袋，专注于自己的呼吸声。",
+            "zh_TW": "",
+            "ja": "頭を空っぽにして、呼吸に集中する",
+            "ko": "",
+            "en": "I clear my mind and focus on my breathing."
+          },
+          "bad": {
+            "zh_CN": "看书。",
+            "zh_TW": "",
+            "ja": "本を読む",
+            "ko": "",
+            "en": "I read a book."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟有推荐的礼物吗？",
+            "zh_TW": "",
+            "ja": "ブラザーは何がいいと思いますか？",
+            "ko": "",
+            "en": "so perhaps you could recommend something, Believer?"
+          },
+          "good": {
+            "zh_CN": "送花怎么样？",
+            "zh_TW": "",
+            "ja": "花はどうだ？",
+            "ko": "",
+            "en": "How about flowers?"
+          },
+          "bad": {
+            "zh_CN": "送酒怎么样？",
+            "zh_TW": "",
+            "ja": "酒はどうだ？",
+            "ko": "",
+            "en": "How about a drink?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "如果小红帽现在在看着我们的话，她会怎么想呢？",
+            "zh_TW": "",
+            "ja": "レッドフードが今の私たちを見たらどう思うでしょうか？",
+            "ko": "",
+            "en": "If she could see us now, what do you think she'd make of it?"
+          },
+          "good": {
+            "zh_CN": "应该会因为你们做得很好，而感到很欣慰吧？",
+            "zh_TW": "",
+            "ja": "よくやっていると誇らしく思うんじゃないか？",
+            "ko": "",
+            "en": "Wouldn't she be proud of how well we're doing?"
+          },
+          "bad": {
+            "zh_CN": "她应该只顾着听歌，没在看你们吧？",
+            "zh_TW": "",
+            "ja": "歌ばかり聴いていて私たちのことは見ていないんじゃないか？",
+            "ko": "",
+            "en": "Maybe she's too busy listening to music to notice?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "长发公主的脸颊好像有点泛红。",
+            "zh_TW": "",
+            "ja": "ラプンツェルの頬は少し赤らんでいるようだ",
+            "ko": "",
+            "en": "Rapunzel's face looks a little flushed."
+          },
+          "good": {
+            "zh_CN": "你又在看什么书啊……",
+            "zh_TW": "",
+            "ja": "どんな本を読んでいたんだ⋯？",
+            "ko": "",
+            "en": "What are you reading this time...?"
+          },
+          "bad": {
+            "zh_CN": "你哪里不舒服吗？",
+            "zh_TW": "",
+            "ja": "具合でも悪いのか？",
+            "ko": "",
+            "en": "You're not sick, are you?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟早上起来后，最先做的事情是什么呢？",
+            "zh_TW": "",
+            "ja": "ブラザーは起きたらまず最初に何をしますか？",
+            "ko": "",
+            "en": "What's the first thing you do when you wake up, Believer?"
+          },
+          "good": {
+            "zh_CN": "马上先洗澡。",
+            "zh_TW": "",
+            "ja": "シャワーを浴びる",
+            "ko": "",
+            "en": "I take a shower."
+          },
+          "bad": {
+            "zh_CN": "先确认一下有没有人传巴拉巴拉给我。",
+            "zh_TW": "",
+            "ja": "連絡が来てないかBlaBlaを確認する",
+            "ko": "",
+            "en": "I check Blabla for messages."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟更喜欢在前方带领众人，还是更喜欢在后方作为后盾、为大家加油呢？",
+            "zh_TW": "",
+            "ja": "それとも、後方で応援して支えるのがお好きですか？",
+            "ko": "",
+            "en": "or supporting and cheering them on from behind?"
+          },
+          "good": {
+            "zh_CN": "在前方带领众人。",
+            "zh_TW": "",
+            "ja": "先頭に立って人々を導くほうが好きだ",
+            "ko": "",
+            "en": "Leading from the front."
+          },
+          "bad": {
+            "zh_CN": "在后面当大家的后盾。",
+            "zh_TW": "",
+            "ja": "後方で支えるのが好きだ",
+            "ko": "",
+            "en": "Supporting from behind."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟，今天我们要聊什么呢？",
+            "zh_TW": "",
+            "ja": "ブラザー、今日はどんなお話をしましょうか？",
+            "ko": "",
+            "en": "Believer, what would you like to talk about today?"
+          },
+          "good": {
+            "zh_CN": "聊长发公主的喜好。",
+            "zh_TW": "",
+            "ja": "ラプンツェルの好みについて",
+            "ko": "",
+            "en": "Your preferences."
+          },
+          "bad": {
+            "zh_CN": "聊长发公主的兴趣。",
+            "zh_TW": "",
+            "ja": "ラプンツェルの趣味について",
+            "ko": "",
+            "en": "Your hobbies."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "虽然有时觉得所有事物都有终点，但环顾四周，又好像并非如此。",
+            "zh_TW": "",
+            "ja": "そうでもないような気もしました。",
+            "ko": "",
+            "en": "Sometimes, it seems like everything must come to an end, but then I look around, and I wonder if that's really true."
+          },
+          "good": {
+            "zh_CN": "也有东西是永恒的。",
+            "zh_TW": "",
+            "ja": "永遠はあるはずだ",
+            "ko": "",
+            "en": "Some things will last forever."
+          },
+          "bad": {
+            "zh_CN": "凡事都有结局。",
+            "zh_TW": "",
+            "ja": "すべてのものには終わりがあるものだ",
+            "ko": "",
+            "en": "Everything comes to an end eventually."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "兄弟比较喜欢又深又短的东西，还是又浅又长的东西呢？",
+            "zh_TW": "",
+            "ja": "浅くて長いのが好きですか？",
+            "ko": "",
+            "en": "Believer, do you prefer it deep and short, or shallow and long?"
+          },
+          "good": {
+            "zh_CN": "不管怎么说，还是深的比较好吧？",
+            "zh_TW": "",
+            "ja": "やっぱり深い方がいい",
+            "ko": "",
+            "en": "Deep, I suppose."
+          },
+          "bad": {
+            "zh_CN": "……嗯？这个问题好像有点奇怪。",
+            "zh_TW": "",
+            "ja": "⋯ん？なんだか質問がおかしい気がするが⋯",
+            "ko": "",
+            "en": "... Huh? Something about that question feels off."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "如果，兄弟您要向某个人介绍我的话，您会怎么介绍呢？要是我的话，应该会说兄弟是个可靠又强大的人。",
+            "zh_TW": "",
+            "ja": "どんな風に紹介してくださいますか？",
+            "ko": "",
+            "en": "I think I'd describe you as someone dependable and strong."
+          },
+          "good": {
+            "zh_CN": "无论对谁都十分亲切又温暖的长发公主。",
+            "zh_TW": "",
+            "ja": "みんなに親切で温かい人",
+            "ko": "",
+            "en": "Kind and warm to everyone."
+          },
+          "bad": {
+            "zh_CN": "孤傲又优雅的长发公主。",
+            "zh_TW": "",
+            "ja": "気高く優雅な人",
+            "ko": "",
+            "en": "Dignified and graceful."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "仔细想想，能和这么多姐妹并肩作战，真的是很有意义的事情。无论是之前还是现在，一直都没有改变。",
+            "zh_TW": "",
+            "ja": "昔も、今も変わらず。",
+            "ko": "",
+            "en": "It was then, and it remains so now."
+          },
+          "good": {
+            "zh_CN": "毕竟大家都带着同样的心意。",
+            "zh_TW": "",
+            "ja": "みんな同じ気持ちだからな？",
+            "ko": "",
+            "en": "Because everyone feels the same way."
+          },
+          "bad": {
+            "zh_CN": "要互相配合不会很辛苦吗？",
+            "zh_TW": "",
+            "ja": "合わせるのは大変じゃないか？",
+            "ko": "",
+            "en": "Isn't it hard to get along with everyone?"
+          }
+        }
+      ]
     }
   ],
-  "last_update": "2026-11-20"
+  "last_update": "2026-12-01"
 }
