@@ -80069,7 +80069,478 @@
           }
         }
       ]
+    },
+    {
+      "name": {
+        "zh_CN": "布蕾德：圣诞蛋糕",
+        "zh_TW": "",
+        "en": "Bready: Santa Stollen",
+        "ja": "",
+        "ko": ""
+      },
+      "advises": [
+        {
+          "prompt": {
+            "zh_CN": "美味想收到什么圣诞节礼物？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "What do you want for Christmas, Bonne Bouche?"
+          },
+          "good": {
+            "zh_CN": "与布蕾德一起的特别用餐时光。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "A special meal with Bready."
+          },
+          "bad": {
+            "zh_CN": "这个嘛，我没有特别想过。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Hmm, I haven't really thought about it."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "虽然感觉很像是在吃冰淇淋，也别有一番魅力。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Of course, it's kind of nice, like eating ice cream."
+          },
+          "good": {
+            "zh_CN": "那要不要在手上放水果跟鲜奶油试试？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Then should I put some fruit and whipped cream on my hand too?"
+          },
+          "bad": {
+            "zh_CN": "很冷就不要吃手了，吃糖果吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "My hand's too cold, so have some candy instead."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "美味，我们不是约好等一下要出去吃饭吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "It's cold out, so why don't we just eat here instead?"
+          },
+          "good": {
+            "zh_CN": "好，就这么办吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Okay, let's do that."
+          },
+          "bad": {
+            "zh_CN": "我今天想在外面吃。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I feel like eating out today."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "美味有吃过雪吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Have you ever tried eating snow, Bonne Bouche?"
+          },
+          "good": {
+            "zh_CN": "吃过。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Yes, I have."
+          },
+          "bad": {
+            "zh_CN": "没有。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "No, I haven't."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "可以放进嘴里吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Can I put it in my mouth?"
+          },
+          "good": {
+            "zh_CN": "嗯，麻烦你了。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Yes, please."
+          },
+          "bad": {
+            "zh_CN": "不用，没关系。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "No, it's okay."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "听说这次克劳斯特做了圣诞饼干分给大家，美味也拿到了吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Crust is handing out the Christmas cookies she made. Did you get any, Bonne Bouche?"
+          },
+          "good": {
+            "zh_CN": "嗯，拿到了，真的很好吃哦。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Yes, I got some. They were really good."
+          },
+          "bad": {
+            "zh_CN": "还没拿到。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "No, not yet."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "你觉得要送什么礼物比较好呢？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "What do you think I should get her?"
+          },
+          "good": {
+            "zh_CN": "布蕾德亲手做的一顿美味料理。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "A delicious meal made by you."
+          },
+          "bad": {
+            "zh_CN": "不管怎么说还是钱最棒了吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Nothing beats money."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "该说在冬天吃的话正好吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "So maybe I'll take a little bite..."
+          },
+          "good": {
+            "zh_CN": "一动不动。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Stay still."
+          },
+          "bad": {
+            "zh_CN": "躲开。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Dodge her."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "美味！最近的小孩子会喜欢什么样的礼物呢？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "They're still kids, so I guess they'd like things like cookies or jelly, right?"
+          },
+          "good": {
+            "zh_CN": "应该会更喜欢玩具吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "They probably like toys more."
+          },
+          "bad": {
+            "zh_CN": "小朋友的话怎么可能拒绝零食。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I don't think any kid can hate snacks."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "嗯嗯，原来是圣诞蛋糕啊。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Mmm, it's a Christmas cake."
+          },
+          "good": {
+            "zh_CN": "那是我和反击部队的成员一起做的。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I made it with the Counters."
+          },
+          "bad": {
+            "zh_CN": "那是我做的。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I made it myself."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "美味不想玩那些吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Don't you ever do stuff like that, Bonne Bouche?"
+          },
+          "good": {
+            "zh_CN": "嗯，我对那些没什么兴趣。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Nah, not really my thing."
+          },
+          "bad": {
+            "zh_CN": "我正好想去玩，要不要出去？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I was actually thinking about it. Wanna join me?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "感觉完全看不见前面了。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I don't think I'll be able to see a thing."
+          },
+          "good": {
+            "zh_CN": "雪停之前先在这里休息，之后再走吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Stay here until the snow stops."
+          },
+          "bad": {
+            "zh_CN": "在雪积起来之前赶快走吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "You should get going before the snow piles up."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "因为这次的工作我和基里变得更亲近了，越看越觉得她很有趣。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I've gotten closer to Quiry while working on this job, and the more I get to know her, the more interesting she gets."
+          },
+          "good": {
+            "zh_CN": "因为她有时候会少根筋？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Because she's kind of goofy sometimes?"
+          },
+          "bad": {
+            "zh_CN": "因为她长得很可爱？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Because she's cute?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "但你知道基里吃了之后说什么吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Do you know what she said after eating them?"
+          },
+          "good": {
+            "zh_CN": "她是不是没看出来那是饼干？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "She didn't realize they were cookies?"
+          },
+          "bad": {
+            "zh_CN": "感觉她应该会说非常好吃。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I bet she said they were really good."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "不是说每个季节都有特别好吃的食物吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "So what tastes the best in winter?"
+          },
+          "good": {
+            "zh_CN": "热呼呼的汤类料理。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "A nice, hot bowl of soup."
+          },
+          "bad": {
+            "zh_CN": "我。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Me."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "美味连冷掉的食物都喜欢吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Do you like food even when it's cold, Bonne Bouche?"
+          },
+          "good": {
+            "zh_CN": "不过还是刚做好的食物更好吃吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "I prefer it warm and fresh."
+          },
+          "bad": {
+            "zh_CN": "嗯，只要好吃就可以。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Yeah, as long as it tastes good."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "最近跟很多人相处过之后，感觉又更喜欢了。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "But after meeting so many people lately, I've realized I like it a lot more than I thought."
+          },
+          "good": {
+            "zh_CN": "因为可以看见幸福的表情吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Because you get to see them happy?"
+          },
+          "bad": {
+            "zh_CN": "因为遇见了好伙伴吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Because you get to meet good people?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "今天美味身上好像有特别好吃的味道，发生了什么事吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "You smell especially delicious today, Bonne Bouche. Did something happen?"
+          },
+          "good": {
+            "zh_CN": "是因为我刚刚冲了澡吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Maybe it's because I took a shower earlier?"
+          },
+          "bad": {
+            "zh_CN": "没发生什么特别的事。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Nothing really happened."
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "而且我们现在得开始适应这样的寒冷了吧。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "And now we even have to get used to the cold."
+          },
+          "good": {
+            "zh_CN": "就是说啊，切身感受到了这里是地面上呢。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Yeah, it really hits you that we're on the surface."
+          },
+          "bad": {
+            "zh_CN": "你想念方舟的冬天吗？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Do you miss winter in the Ark?"
+          }
+        },
+        {
+          "prompt": {
+            "zh_CN": "美味，其实我是第一次穿这种衣服，你觉得怎么样？",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Does it suit me?"
+          },
+          "good": {
+            "zh_CN": "嗯，感觉比之前更能凸显布蕾德的魅力。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Yeah, I think this brings out your charm more, Bready."
+          },
+          "bad": {
+            "zh_CN": "嗯，我觉得还是原本的衣服比较好。",
+            "zh_TW": "",
+            "ja": "",
+            "ko": "",
+            "en": "Hmm, I think your usual outfit looks better."
+          }
+        }
+      ]
     }
   ],
-  "last_update": "2026-12-01"
+  "last_update": "2026-12-03"
 }
