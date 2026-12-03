@@ -37,6 +37,7 @@ GameKee 正在从旧 wiki 页面迁移到 v3 图鉴，两套页面并存，impor
   `/api/games/nikke/catalog-entries/<短id>?view=detail`，数据在
   `entry.detail.profile.counseling[]`：每期咨询一条，`points=120` 的记录是 good、`points=100` 是 bad。
   v3 没有独立「问题」字段，importer 取选项前角色连续台词中第一句问号句，否则最后一句作 prompt。
+  这是既定规则：抽到陈述句（如「嗯嗯，原来是圣诞蛋糕啊。」）也直接采用，不逐条润色、不询问用户。
 
 新角色通常只存在于 v3，老角色多半仍在旧版；同一角色迁移后两套 id 完全不同（例：红莲：弑神
 旧 `727427` → 新 `ick4xz`）。v3 详情里的 `nikkeLegacy.comparisonReview.legacyUrl` 保留旧页面地址，
@@ -124,7 +125,7 @@ python scripts\import_advise.py ja --all
   Many entries share an identical question text (e.g. two `"What should I do?"`), so the
   importer matches on (prompt, good, bad) → (good, bad) → prompt, in that order.
 - v3 的 prompt 是按规则从咨询脚本抽的（首句问号句，否则最后一句），可能与旧表的人工改写不同；
-  与旧页面/旧数据对照时以 good/bad 为准，prompt 只要通顺可辨即可。
+  与旧页面/旧数据对照时以 good/bad 为准。抽到陈述句属正常结果，直接采用，不要询问是否调整。
 - Verify semantics rather than trusting position: some en questions are fragments (only the
   trailing half-sentence), ja good/bad may be inferred from the local text when the source lacks ◯.
   gamewith uses `<br>`/`<span>` inline markup; the importer normalizes it (tags stripped, `<br>`→newline).
@@ -162,6 +163,7 @@ name table with `python scripts\gen_name_table.py` (regenerates `data/character_
 - zh_CN 两代 gamekee 都要可用：数字 id 走旧 `baseData` 表格，短 id / URL 走 v3 `profile.counseling`；
   不要假设旧页会全部迁移或全部保留。
 - v3 的 good/bad 只认 `points`（120/100），不要用选项先后顺序猜。
+- v3 prompt 抽取规则固定（首句问号句，否则最后一句），抽到陈述句也照用；不要为此询问用户、不要手工润色。
 - Copy source text verbatim: do not translate, paraphrase, or "complete" fragmentary prompts.
   Keep original punctuation (⋯、～、…、newlines in en/ja). zh_CN text is de-newlined on import.
 - Align by text whenever the target language already has译文; en/ja orders differ from zh_CN and
