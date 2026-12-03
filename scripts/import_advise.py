@@ -13,7 +13,7 @@ zh_CN  gamekee 单角色条目    两代页面并存，按定位串自动识别
           接口：/api/games/nikke/catalog-entries/<短id>?view=detail
           数据：entry.detail.profile.counseling[]，每期一条咨询
                 points=120 的选项 -> good，points=100 -> bad
-          无独立「问题」字段：取选项前角色连续台词中第一句问号句，否则最后一句
+          无独立「问题」字段：取选项前最后一句角色台词
        条目顺序 = i18n 的基准顺序（其它语言都要对齐到它）
 
 en     nkas 全量 JSON         https://nkas.pages.dev/nk_data/advise-answers.json
@@ -226,9 +226,10 @@ def _parse_zh_rows(rows):
 
 
 def _v3_prompt(records, end):
-    """v3 没有独立「问题」字段：取选项前角色连续台词，优先第一句问号句，否则最后一句。
+    """v3 没有独立「问题」字段：固定取选项前最后一句角色台词。
 
-    end 是第一个选项记录的下标；先跳过紧邻选项的旁白（空 speaker），再向前收集连续台词。
+    end 是第一个选项记录的下标；先跳过紧邻选项的旁白（空 speaker），再向前收集连续台词，
+    纯省略号/标点的气泡跳过，返回其中最后一句（按时间顺序）。
     """
     j = end - 1
     while j >= 0 and not (records[j].get("speaker") or "").strip():
@@ -239,13 +240,7 @@ def _v3_prompt(records, end):
         if text and re.sub(r"[…\.\s]", "", text):  # 纯省略号/标点的气泡不算台词
             lines.append(text)
         j -= 1
-    lines.reverse()
-    if not lines:
-        return ""
-    for text in lines:
-        if text.endswith(("？", "?")):
-            return text
-    return lines[-1]
+    return lines[0] if lines else ""
 
 
 def _v3_from_json(raw):

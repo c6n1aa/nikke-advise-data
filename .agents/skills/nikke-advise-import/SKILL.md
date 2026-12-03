@@ -29,8 +29,8 @@ GameKee 正在从旧 wiki 页面迁移到 v3 图鉴，两套页面并存，导�
 - **v3**：`https://v3.gamekee.com/nikke/codex/<6位短id>`（如 `j03jn3`），对应接口
   `/api/games/nikke/catalog-entries/<短id>?view=detail`，数据在
   `entry.detail.profile.counseling[]`：每期咨询一条，`points=120` 的记录是 good、`points=100` 的是 bad。
-  v3 没有独立的「问题」字段，导入工具取选项前角色连续台词中第一句问号句，否则取最后一句作 prompt。
-  这是既定规则：抽到陈述句（如「嗯嗯，原来是圣诞蛋糕啊。」）也直接采用，不逐条润色、不询问用户。
+  v3 没有独立的「问题」字段，导入工具直接取选项前最后一句角色台词作 prompt。这是既定规则：
+  不挑选问句、不逐条润色、不询问用户。
 
 新角色通常只存在于 v3，老角色多半仍在旧版；同一角色迁移后两套 id 完全不同（例：红莲：弑神
 旧 `727427` → 新 `ick4xz`）。v3 详情里的 `nikkeLegacy.comparisonReview.legacyUrl` 保留旧页面地址，
@@ -116,8 +116,8 @@ python scripts\import_advise.py ja --all
 - 三个来源的内部顺序不同，已有译文时必须按文本对齐，绝不能按索引。很多条目的问题文本完全相同
   （例如两条都是「今天吃什么？」），所以导入工具按（prompt、good、bad）→（good、bad）→
   prompt 的顺序匹配。
-- v3 的 prompt 是按规则从咨询脚本抽取的（首句问号句，否则最后一句），可能与旧表的人工改写不同；
-  与旧页面/旧数据对照时以 good/bad 为准。抽到陈述句属正常结果，直接采用，不要询问是否调整。
+- v3 的 prompt 直接取选项前最后一句角色台词，可能与旧表的人工改写不同；与旧页面/旧数据对照时
+  以 good/bad 为准，prompt 按规则抽取即可，不要询问是否调整。
 - 核对语义而不是位置：有些英文问题只是后半句片段；gamewith 缺 ◯ 时，ja 的 good/bad 会用本地
   文本反推。gamewith 使用 `<br>`、`<span>` 等行内标签，导入工具会统一处理（去标签、`<br>` 转换行）。
 - 全新角色目标语言全空、无法自动对齐时，先跑一次看对照（源与目标条目的 prompt/选项），再给出映射：
@@ -152,7 +152,7 @@ Copy-Item dist\advise.db ..\ok-nikke\assets\db\advise.db
 - zh_CN 两代 gamekee 都必须可用：数字 id 走旧 `baseData` 表格，短 id / URL 走 v3 `profile.counseling`；
   不要假设旧页会全部迁移或全部保留。
 - v3 的 good/bad 只认 `points`（120/100），不要用选项先后顺序猜。
-- v3 的 prompt 抽取规则固定（首句问号句，否则最后一句），抽到陈述句也照用；不要为此询问用户、不要手工润色。
+- v3 的 prompt 抽取规则固定：取选项前最后一句角色台词；不要挑选问句、不要手工润色、不要询问用户。
 - 原样复制来源文本：不翻译、不改写、不「补全」片段式问题。保留原始标点（⋯、～、…、en/ja 的换行）。
   zh_CN 文本在导入时去掉换行。
 - 目标语言已有译文时必须按文本对齐；en/ja 顺序与 zh_CN 不同且存在重复问题文本，按索引填会污染数据。
