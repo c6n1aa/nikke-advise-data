@@ -120,6 +120,9 @@ python scripts\import_advise.py ja --all
   以 good/bad 为准，prompt 按规则抽取即可，不要询问是否调整。
 - 核对语义而不是位置：有些英文问题只是后半句片段；gamewith 缺 ◯ 时，ja 的 good/bad 会用本地
   文本反推。gamewith 使用 `<br>`、`<span>` 等行内标签，导入工具会统一处理（去标签、`<br>` 转换行）。
+- gamewith 只上线题目/选项、◯ 尚未补齐时，可用 zh_CN 与 en 的 good/bad 交叉验证：同一条目的
+  两种语言必须分别指向同一个 ja 选项（good 对 good、bad 对 bad），全部 20 条无矛盾才可写入。
+  这类 ja 数据属于交叉验证补齐，不是 gamewith 的 ◯，汇报时要注明。
 - 全新角色目标语言全空、无法自动对齐时，先跑一次看对照（源与目标条目的 prompt/选项），再给出映射：
   en 用 `--map "1:4,2:8"`；ja 用 `--map "1:4A,2:8B"`（A/B 表示哪一侧是 good）。
 - 确认后加 `--apply` 写入。
@@ -157,7 +160,7 @@ Copy-Item dist\advise.db ..\ok-nikke\assets\db\advise.db
   zh_CN 文本在导入时去掉换行。
 - 目标语言已有译文时必须按文本对齐；en/ja 顺序与 zh_CN 不同且存在重复问题文本，按索引填会污染数据。
   新角色目标语言全空时只能按源顺序回填（仅当条目数一致），必须逐条核对语义后再写。
-- gamewith 缺 ◯ 时要交叉验证 ja 的 good/bad；不确定就询问，或用 `--map` 强制指定。
+- gamewith 缺 ◯ 时按 §4 用 zh_CN 与 en 双重交叉验证 ja 的 good/bad；两种语言结论不一致就停下询问。
 - 默认试运行；未检查差异不要 `--apply`（用户也可能要求先审阅）。
 - 优先用 `--char`（英文名或序号）定位，避免在控制台输入中文/日文。
 - 新写入的角色必须是 20 条，否则导入工具会中止。
